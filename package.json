@@ -1,0 +1,67 @@
+{
+  "name": "athar-performance-iq",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "install:ci": "bash scripts/install-ci.sh",
+    "dev": "vite",
+    "build": "node scripts/build-verified.mjs",
+    "build:staging": "node scripts/build-verified.mjs staging",
+    "preview": "npm run build && vite preview",
+    "start": "vinext start",
+    "test": "npm run build && node --test tests/*.test.mjs",
+    "typecheck": "tsc --noEmit",
+    "validate:artifact": "node scripts/validate-artifact.mjs",
+    "lint": "eslint . --ignore-pattern dist --ignore-pattern .next",
+    "db:generate": "bash scripts/sites-env.sh -- drizzle-kit generate",
+    "db:migrate:local": "wrangler d1 migrations apply DB --local",
+    "db:migrate:staging": "wrangler d1 migrations apply DB --env staging --remote",
+    "db:migrate:production": "wrangler d1 migrations apply DB --env production --remote",
+    "seed:system:staging": "wrangler d1 execute DB --env staging --remote --file scripts/seed-system-catalog.sql",
+    "seed:system:production": "wrangler d1 execute DB --env production --remote --file scripts/seed-system-catalog.sql",
+    "clean:demo:staging": "node scripts/remove-demo-data.mjs staging",
+    "clean:demo:production": "node scripts/remove-demo-data.mjs production",
+    "deploy": "node scripts/cloudflare-builds-deploy.mjs",
+    "deploy:staging": "node scripts/cloudflare-builds-deploy.mjs",
+    "deploy:production": "node scripts/cloudflare-deploy.mjs production"
+  },
+  "dependencies": {
+    "drizzle-orm": "0.45.2",
+    "next": "16.2.6",
+    "react": "19.2.6",
+    "react-dom": "19.2.6"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "1.37.1",
+    "@tailwindcss/postcss": "4.2.1",
+    "@types/node": "22.19.19",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "@vitejs/plugin-react": "6.0.2",
+    "@vitejs/plugin-rsc": "0.5.26",
+    "drizzle-kit": "0.31.10",
+    "eslint": "9.39.4",
+    "eslint-config-next": "16.2.6",
+    "react-server-dom-webpack": "19.2.6",
+    "tailwindcss": "4.2.1",
+    "typescript": "5.9.3",
+    "vinext": "0.0.50",
+    "vite": "8.0.13",
+    "wrangler": "4.92.0"
+  },
+  "type": "module",
+  "cloudflare": {
+    "bindings": {
+      "DB": {
+        "description": "Athar staging D1 database"
+      },
+      "BUCKET": {
+        "description": "Athar staging private file storage"
+      }
+    }
+  },
+  "displayName": "\u0623\u062b\u0631 - \u0627\u0644\u062a\u0633\u0648\u064a\u0642 \u0628\u0627\u0644\u0623\u062f\u0627\u0621"
+}

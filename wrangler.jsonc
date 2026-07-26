@@ -1,0 +1,70 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "athar-platform-development",
+  "main": "./worker/index.ts",
+  "compatibility_date": "2026-07-26",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "preview_urls": true,
+  "assets": {
+    "binding": "ASSETS",
+    "not_found_handling": "none"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "athar-development",
+      "database_id": "00000000-0000-4000-8000-000000000001",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "BUCKET",
+      "bucket_name": "athar-files-development"
+    }
+  ],
+  "vars": {
+    "ATHAR_ENV": "development"
+  },
+  "env": {
+    "staging": {
+      "name": "athar-staging",
+      "workers_dev": true,
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "migrations_dir": "migrations"
+        }
+      ],
+      "r2_buckets": [
+        {
+          "binding": "BUCKET"
+        }
+      ],
+      "vars": {
+        "ATHAR_ENV": "closed_beta"
+      }
+    },
+    "production": {
+      "name": "athar-platform-production",
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "athar-production",
+          "database_id": "00000000-0000-4000-8000-000000000003",
+          "migrations_dir": "migrations"
+        }
+      ],
+      "r2_buckets": [
+        {
+          "binding": "BUCKET",
+          "bucket_name": "athar-files-production"
+        }
+      ],
+      "vars": {
+        "ATHAR_ENV": "production"
+      }
+    }
+  }
+}
